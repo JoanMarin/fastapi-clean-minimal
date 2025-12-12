@@ -1,0 +1,74 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.log
+
+# Entorno virtual
+.venv/
+venv/
+.env
+.env.*
+
+
+# =========================
+# FastAPI / Config
+# =========================
+# Archivos de configuración sensibles
+*.env
+*.env.local
+config.yaml
+
+# Migrations (si usas Alembic)
+alembic/versions/*.pyc
+alembic/__pycache__/
+alembic/.cache
+
+
+# =========================
+# IDEs
+# =========================
+# PyCharm
+.idea/
+*.iml
+
+# VSCode
+.vscode/
+*.code-workspace
+
+
+# =========================
+# OS
+# =========================
+.DS_Store
+Thumbs.db
+
+
+# =========================
+# Pydantic / Cache
+# =========================
+.pdm.toml
+__pypackages__/
+
+
+# =========================
+# Docker
+# =========================
+docker-compose.override.yml
+*.pid
+
+# =========================
+# Tests
+# =========================
+.coverage
+htmlcov/
+pytest_cache/
+
+# =========================
+# Tests
+# =========================
+*.db
