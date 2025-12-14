@@ -9,7 +9,7 @@ Plantilla mínima para comenzar con FastAPI usando Clean Architecture. Por defec
 - Git (opcional)
 
 
-## Instalación rápida
+## Instalación local
 
 
 ```bash
@@ -19,3 +19,8 @@ source .venv/bin/activate # macOS / Linux
 
 
 pip install -r requirements.txt
+
+## Instalación docker
+
+sudo docker build -t fastapi-orders .
+sudo docker run -d -p 8000:8000 --name fastapi-orders fastapi-orders

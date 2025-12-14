@@ -1,1 +1,3 @@
-from app.domain.models import User
+from sqlalchemy.orm import declarative_base
+
+Base = declarative_base()

@@ -1,15 +1,17 @@
 from fastapi import Depends
-from sqlmodel import Session
-from app.db.session import get_session
-from app.repositories.user_repo import UserRepository
-from app.services.user_service import UserService
+from sqlalchemy.orm import Session
+from app.db.session import SessionLocal
+from app.repositories.order_repository import SqlAlchemyOrderRepository
 
 
-# dependency for repositories
-def get_user_repo(session: Session = Depends(get_session)) -> UserRepository:
-    return UserRepository(session=session)
+def get_db():
+    db = SessionLocal()
+
+    try:
+        yield db
+    finally:
+        db.close()
 
 
-# dependency for services
-def get_user_service(repo: UserRepository = Depends(get_user_repo)) -> UserService:
-    return UserService(repo=repo)
+def get_order_repository(db: Session = Depends(get_db)):
+    return SqlAlchemyOrderRepository(db)

@@ -1,16 +1,16 @@
+from contextlib import asynccontextmanager
 from fastapi import FastAPI
-from app.api.routes import router as user_router
+from app.api.routes import router as orders_router
 from app.core.config import settings
-from app.db.session import init_db
+from app.db.session import engine
+from app.db.base import Base
+from app.db import models as orm_models
 
 
-app = FastAPI(title=settings.APP_NAME)
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    Base.metadata.create_all(bind=engine)
+    yield
 
-
-app.include_router(user_router)
-
-
-@app.on_event("startup")
-def on_startup():
-    # sólo para desarrollo: crear tablas automáticamente
-    init_db()
+app = FastAPI(title=settings.APP_NAME, lifespan=lifespan)
+app.include_router(orders_router)
